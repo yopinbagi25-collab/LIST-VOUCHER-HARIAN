@@ -1349,8 +1349,9 @@
 
             return new Promise(function(resolve, reject) {
                 autoSaveDebounceTimer = setTimeout(function() {
+                    autoSaveDebounceTimer = null;
                     kirimKeFirebase().then(resolve).catch(reject);
-                }, 450);
+                }, 120);
             });
         }
 
@@ -1401,6 +1402,7 @@
             try {
                 if (dataObj && typeof dataObj === 'object') {
                     fields.forEach(function(field, index) {
+                        if (document.activeElement === field) return;
                         if (dataObj['f_' + index] !== undefined && dataObj['f_' + index] !== null) {
                             field.value = dataObj['f_' + index];
                         } else {
@@ -1409,6 +1411,7 @@
                     });
                 } else {
                     fields.forEach(function(field) {
+                        if (document.activeElement === field) return;
                         field.value = field.classList.contains('tgl-input') ? defaultTglStr : '';
                     });
                 }
@@ -1431,16 +1434,6 @@
 
             activeDataHandler = function(snapshot) {
                 if (isRemoteUpdating) return;
-                if (isUserTyping || autoSaveDebounceTimer !== null) {
-                    if (pendingDataTimer) clearTimeout(pendingDataTimer);
-                    pendingDataTimer = setTimeout(function() {
-                        pendingDataTimer = null;
-                        if (!isUserTyping && autoSaveDebounceTimer === null && storageKey === getStorageKey(tanggalAktif, bulanAktif, tahunAktif)) {
-                            activeDataHandler(snapshot);
-                        }
-                    }, 1800);
-                    return;
-                }
                 if (storageKey !== getStorageKey(tanggalAktif, bulanAktif, tahunAktif)) return;
 
                 var remoteData = snapshot.val();
@@ -1802,6 +1795,18 @@
 
             window.addEventListener('beforeunload', function() {
                 simpanKeLocalLangsung();
+            });
+
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') {
+                    try { db.goOnline(); } catch (e) {}
+                    muatDataLocalDanRemote(tanggalAktif, bulanAktif, tahunAktif).catch(function() {});
+                }
+            });
+
+            window.addEventListener('focus', function() {
+                try { db.goOnline(); } catch (e) {}
+                muatDataLocalDanRemote(tanggalAktif, bulanAktif, tahunAktif).catch(function() {});
             });
         });
 
