@@ -111,6 +111,9 @@
             line-height: 1;
             flex-shrink: 0;
         }
+        .nsnet-menu .btn-reset-all {
+            grid-column: span 2;
+        }
         @media (max-width: 1100px) {
             .nsnet-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
@@ -118,6 +121,7 @@
             body { padding: 8px; }
             .nsnet-header { padding: 14px 12px; gap: 13px; }
             .nsnet-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .nsnet-menu .btn-reset-all { grid-column: span 2; }
             .nsnet-btn { min-height: 44px; font-size: 12px; padding: 10px 6px; }
         }
         .nsnet-btn:hover { opacity: 0.85; transform: translateY(-1px); }
@@ -438,10 +442,10 @@
             transform: translateY(-1px);
         }
 
-        /* --- STYLING EXCEL CONTAINER --- */
+        /* --- STYLING EXCEL CONTAINER (SEDANG, ANTI-TERPOTONG, RESPONSIVE PC & HP) --- */
         .excel-container {
             background-color: #fff;
-            padding: 20px;
+            padding: 14px 16px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             max-width: 1650px;
             margin: 0 auto;
@@ -453,12 +457,14 @@
         table {
             border-collapse: collapse;
             table-layout: fixed;
-            width: 1468px;
-            min-width: 1468px;
-            max-width: 1468px;
-            margin: 0 auto 25px auto;
-            font-size: 14px;
+            width: 100%;
+            min-width: 1060px;
+            margin: 0 auto 18px auto;
+            font-size: 13px;
             font-weight: bold;
+        }
+        table:last-child {
+            margin-bottom: 4px;
         }
         tr.col-guide, tr.col-guide td {
             height: 0 !important;
@@ -476,36 +482,52 @@
             text-size-adjust: 100%;
         }
         th, td {
-            border: 2px solid #595959;
-            padding: 0;
+            border: 1.5px solid #595959;
+            padding: 2px 4px;
             text-align: center;
             vertical-align: middle;
-            height: 44px;
+            height: 38px;
             white-space: nowrap;
-            overflow: hidden;
+            overflow: visible;
+            line-height: 1.2;
         }
         .tbl-sub td,
+        .bg-stok-head,
+        .bg-sisa-head,
+        .bg-jual-head,
+        .bg-titip-head,
+        .bg-bulanan-head,
+        .bg-voucher-head,
         .bg-stok-sub,
         .bg-sisa-sub,
         .bg-jual-sub,
-        .bg-titip-sub {
+        .bg-titip-sub,
+        .bg-kotor-lbl,
+        .bg-diskon-lbl,
+        .bg-expense-lbl,
+        .bg-bersih-lbl {
             white-space: normal !important;
-            line-height: 1.15;
-            padding: 2px 4px !important;
+            overflow-wrap: break-word;
+            word-break: normal;
+            line-height: 1.18;
+            padding: 4px 5px !important;
+            font-size: 12px;
         }
         
         td input {
             width: 100%;
             height: 100%;
+            min-height: 32px;
             border: none;
             outline: none;
             background: transparent;
             text-align: center;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: #000;
-            padding: 2px 4px;
+            padding: 2px 3px;
+            font-variant-numeric: tabular-nums;
         }
         td input:focus {
             background-color: #e8f0fe !important;
@@ -513,35 +535,39 @@
         }
 
         .col-orderan {
-            min-width: 75px;
-            width: 75px;
+            min-width: 52px;
         }
 
         @media (max-width: 768px) {
             body { padding: 8px; }
-            .excel-container { padding: 10px; }
-            .col-orderan { min-width: 75px; width: 75px; }
-            td input.ord { font-size: 16px !important; padding: 0 6px; }
-            th, td { height: 46px; }
+            .excel-container { padding: 10px 8px; }
+            table { min-width: 980px; font-size: 12.5px; }
+            .col-orderan { min-width: 48px; }
+            td input { font-size: 13px; padding: 2px 2px; }
+            td input.ord { font-size: 13px !important; padding: 0 2px; }
+            th, td { height: 38px; padding: 2px 3px; }
+            .header-main { font-size: 15px !important; height: 36px; line-height: 36px; }
+            .calculated { font-size: 12.5px !important; padding: 2px 4px !important; }
         }
 
         .calculated {
-            background-color: rgba(0, 0, 0, 0.05);
+            background-color: rgba(0, 0, 0, 0.04);
             font-weight: bold;
-            font-size: 14px;
-            padding: 0 6px;
+            font-size: 13px;
+            padding: 2px 5px;
             cursor: default;
             user-select: none;
+            font-variant-numeric: tabular-nums;
         }
         
-        .header-main { font-weight: bold; font-size: 18px; height: 40px; line-height: 40px; }
+        .header-main { font-weight: bold; font-size: 16px; height: 36px; line-height: 36px; letter-spacing: 0.3px; }
         .taluduyunu { background-color: #92D050; color: #000; }
         .hulawa { background-color: #538DD5; color: #fff; }
         .buntulia { background-color: #00B0F0; color: #fff; }
         .balayo { background-color: #8b5cf6; color: #fff; }
         .paguat { background-color: #FFC000; color: #000; }
         
-        .tbl-sub { background-color: #B7DEE8; font-weight: bold; font-size: 14px; }
+        .tbl-sub { background-color: #B7DEE8; font-weight: bold; font-size: 12px; }
         .row-data { background-color: #FDE9D9; }
         .grey-bg { background-color: #D9D9D9; font-weight: bold; }
 
@@ -689,7 +715,6 @@
         <div class="nsnet-menu">
             <button type="button" class="nsnet-btn btn-rekap" onclick="aksesMenuAdmin(bukaRekapBulanan)"><span class="menu-ico">📊</span><span>REKAP TANGGAL 1-31</span></button>
             <button type="button" class="nsnet-btn btn-calc" onclick="simpanDataManual()"><span class="menu-ico">💾</span><span>SIMPAN DATA</span></button>
-            <button type="button" class="nsnet-btn btn-backup" onclick="copyAllSisaStokVoucher()"><span class="menu-ico">📋</span><span>COPY ALL SISA STOK VOUCHER</span></button>
             <button type="button" class="nsnet-btn btn-darkmode" onclick="toggleDarkMode()"><span class="menu-ico">🌙</span><span>Dark Mode</span></button>
             <button type="button" class="nsnet-btn btn-backup" onclick="aksesMenuAdmin(backupJSON)"><span class="menu-ico">🗂️</span><span>BACKUP JSON</span></button>
             <button type="button" class="nsnet-btn btn-restore" onclick="aksesMenuAdmin(restoreJSON)"><span class="menu-ico">📂</span><span>RESTORE JSON</span></button>
@@ -806,26 +831,28 @@
     <!-- EXCEL CONTAINER -->
     <div class="excel-container">
         <script>
+            var colgroupSedang = `<colgroup>
+                <col style="width:3.2%;">
+                <col style="width:7.2%;">
+                <col style="width:7.2%;">
+                <col style="width:8.4%;">
+                <col style="width:4.8%;"><col style="width:4.8%;"><col style="width:4.8%;"><col style="width:4.8%;"><col style="width:4.8%;">
+                <col style="width:4.8%;"><col style="width:4.8%;"><col style="width:4.8%;"><col style="width:4.8%;"><col style="width:4.8%;">
+                <col style="width:11.0%;">
+                <col style="width:11.7%;">
+            </colgroup>`;
+
             function renderTabelWilayah(id, namaWilayah, warnaClass) {
-                let html = `<table id="${id}">                <colgroup>
-                    <col style="width:45px;">
-                    <col style="width:120px;">
-                    <col style="width:115px;">
-                    <col style="width:148px;">
-                    <col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;">
-                    <col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;">
-                    <col style="width:140px;">
-                    <col style="width:150px;">
-                </colgroup>`;
+                let html = `<table id="${id}">` + colgroupSedang;
                 html += `<tr><td colspan="16" class="header-main ${warnaClass}">REKAPAN ORDERAN ${namaWilayah}</td></tr>`;
                 html += `<tr class="tbl-sub">
-                    <td style="width:45px; padding: 0 4px;">NO</td>
-                    <td style="width:120px; padding: 0 6px;">VOUCHER</td>
-                    <td style="width:115px; padding: 0 6px;">STOK VOUCHER</td>
-                    <td style="width:148px; padding: 0 6px;">SISA STOK VOUCHER</td>
-                    <td colspan="10" style="padding: 0 6px;">ORDERAN VOUCHER</td>
-                    <td style="width:140px; padding: 0 6px;">TOTAL PERKOLOM</td>
-                    <td style="width:150px; padding: 0 6px;">TOTAL KESELURUHAN</td>
+                    <td>NO</td>
+                    <td>VOUCHER</td>
+                    <td>STOK<br>VOUCHER</td>
+                    <td>SISA STOK<br>VOUCHER</td>
+                    <td colspan="10">ORDERAN VOUCHER</td>
+                    <td>TOTAL<br>PERKOLOM</td>
+                    <td>TOTAL<br>KESELURUHAN</td>
                 </tr>`;
 
                 let dataBaris = [{ ket: "3000" }, { ket: "5000" }, { ket: "BULANAN" }];
@@ -844,12 +871,12 @@
                     html += `<td class="calculated sisa"></td>`;
                     
                     for(let c=0; c<10; c++) {
-                        html += `<td class="col-orderan"><input type="text" inputmode="numeric" value="" class="ord save-field reset-target" style="font-size:14px; font-weight:bold;"></td>`;
+                        html += `<td class="col-orderan"><input type="text" inputmode="numeric" value="" class="ord save-field reset-target"></td>`;
                     }
 
                     html += `<td class="calculated tot-kolom">Rp. 0</td>`;
                     if(idx === 0) {
-                        html += `<td rowspan="3" class="calculated tot-wilayah" style="font-size:14px; font-weight:bold;">Rp. 0</td>`;
+                        html += `<td rowspan="3" class="calculated tot-wilayah" style="font-weight:bold;">Rp. 0</td>`;
                     }
                     html += `</tr>`;
                 });
@@ -866,27 +893,7 @@
 
         <!-- TOTAL KESELURUHAN -->
         <table>
-                <colgroup>
-                    <col style="width:45px;">
-                    <col style="width:120px;">
-                    <col style="width:115px;">
-                    <col style="width:148px;">
-                    <col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;">
-                    <col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;">
-                    <col style="width:140px;">
-                    <col style="width:150px;">
-                </colgroup>
-            <tr class="col-guide">
-                <td style="width:45px;"></td>
-                <td style="width:120px;"></td>
-                <td style="width:115px;"></td>
-                <td style="width:148px;"></td>
-                <td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td>
-                <td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td>
-                <td style="width:140px;"></td>
-                <td style="width:150px;"></td>
-            </tr>
-
+            <script>document.write(colgroupSedang);</script>
             <tr>
                 <td colspan="4" class="bg-stok-head" style="font-weight:bold;">TOTAL SELURUH STOK VOUCHER</td>
                 <td colspan="10" class="bg-sisa-head" style="font-weight:bold;">TOTAL SELURUH SISA STOK VOUCHER</td>
@@ -917,46 +924,26 @@
 
         <!-- KEUANGAN & TITIPAN -->
         <table id="tbl-keuangan">
-                <colgroup>
-                    <col style="width:45px;">
-                    <col style="width:120px;">
-                    <col style="width:115px;">
-                    <col style="width:148px;">
-                    <col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;">
-                    <col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;"><col style="width:75px;">
-                    <col style="width:140px;">
-                    <col style="width:150px;">
-                </colgroup>
-            <tr class="col-guide">
-                <td style="width:45px;"></td>
-                <td style="width:120px;"></td>
-                <td style="width:115px;"></td>
-                <td style="width:148px;"></td>
-                <td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td>
-                <td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td><td style="width:75px;"></td>
-                <td style="width:140px;"></td>
-                <td style="width:150px;"></td>
-            </tr>
-
+            <script>document.write(colgroupSedang);</script>
             <tr>
                 <td colspan="6" class="bg-titip-head" style="font-weight:bold;">VOUCHER TITIPAN / SETORAN BULANAN PELANGGAN</td>
                 <td colspan="4" class="bg-bulanan-head" style="font-weight:bold;">TOTAL PENDAPATAN BULANAN</td>
-                <td colspan="6" class="bg-voucher-head" style="font-weight:bold;">RINGKASAN KEUANGAN & PENDAPATAN</td>
+                <td colspan="6" class="bg-voucher-head" style="font-weight:bold;">RINGKASAN KEUANGAN &amp; PENDAPATAN</td>
             </tr>
             <tr>
                 <td colspan="3" class="bg-titip-sub">N A M A</td>
                 <td colspan="1" class="bg-titip-sub">V 3K / 50K</td>
                 <td colspan="2" class="bg-titip-sub">V 5K / 75K</td>
-                <td colspan="4" rowspan="2" class="calculated bg-bulanan-val" id="tot-pendapatan-bulanan" style="font-size:14px; font-weight:bold;">Rp. 0</td>
+                <td colspan="4" rowspan="2" class="calculated bg-bulanan-val" id="tot-pendapatan-bulanan" style="font-weight:bold;">Rp. 0</td>
                 <td colspan="4" class="bg-v3k" style="font-size: 12px; text-align: center;">VOUCHER - 3.000</td>
-                <td colspan="2" class="calculated bg-voucher-val" id="tot-penjualan-3000" style="font-size: 14px; text-align: center;">0</td>
+                <td colspan="2" class="calculated bg-voucher-val" id="tot-penjualan-3000" style="text-align: center;">0</td>
             </tr>
             <tr>
                 <td colspan="3" class="bg-titip-row"><input type="text" placeholder="Nama Titipan 1" class="save-field reset-target"></td>
                 <td colspan="1" class="bg-titip-row"><input type="text" inputmode="numeric" class="v-titip-3k save-field reset-target"></td>
                 <td colspan="2" class="bg-titip-row"><input type="text" inputmode="numeric" class="v-titip-5k save-field reset-target"></td>
                 <td colspan="4" class="bg-v5k" style="font-size: 12px; text-align: center;">VOUCHER - 5.000</td>
-                <td colspan="2" class="calculated bg-voucher-val" id="tot-penjualan-5000" style="font-size: 14px; text-align: center;">0</td>
+                <td colspan="2" class="calculated bg-voucher-val" id="tot-penjualan-5000" style="text-align: center;">0</td>
             </tr>
             <script>
                 for(let i=2; i<=12; i++) {
@@ -964,9 +951,9 @@
                         <td colspan="3" class="bg-titip-row"><input type="text" placeholder="Nama Titipan ${i}" class="save-field reset-target"></td>
                         <td colspan="1" class="bg-titip-row"><input type="text" inputmode="numeric" class="v-titip-3k save-field reset-target"></td>
                         <td colspan="2" class="bg-titip-row"><input type="text" inputmode="numeric" class="v-titip-5k save-field reset-target"></td>
-                        ${i===2?'<td colspan="4" class="bg-voucher-head">TOTAL PENDAPATAN VOUCHER</td><td colspan="6" class="calculated bg-voucher-val" id="tot-pendapatan-voucher-gabung" style="font-size:14px; font-weight:bold;">Rp. 0</td>':''}
-                        ${i===3?'<td colspan="4" class="bg-kotor-lbl">TOTAL PENDAPATAN KOTOR</td><td colspan="6" class="calculated bg-kotor-val" id="tot-pendapatan-kotor" style="font-size:14px; font-weight:bold;">Rp. 0</td>':''}
-                        ${i===4?'<td colspan="4" class="bg-diskon-lbl">TOTAL DISKON RESELLER</td><td colspan="6" class="calculated bg-diskon-val" id="diskon-reseller" style="font-size:14px; font-weight:bold;">Rp. 0</td>':''}
+                        ${i===2?'<td colspan="4" class="bg-voucher-head">TOTAL PENDAPATAN VOUCHER</td><td colspan="6" class="calculated bg-voucher-val" id="tot-pendapatan-voucher-gabung" style="font-weight:bold;">Rp. 0</td>':''}
+                        ${i===3?'<td colspan="4" class="bg-kotor-lbl">TOTAL PENDAPATAN KOTOR</td><td colspan="6" class="calculated bg-kotor-val" id="tot-pendapatan-kotor" style="font-weight:bold;">Rp. 0</td>':''}
+                        ${i===4?'<td colspan="4" class="bg-diskon-lbl">TOTAL DISKON RESELLER</td><td colspan="6" class="calculated bg-diskon-val" id="diskon-reseller" style="font-weight:bold;">Rp. 0</td>':''}
                         ${i===5?'<td colspan="4" class="bg-expense-lbl">TOTAL PENGELUARAN TEKNISI</td><td colspan="6" class="bg-expense-inp"><input type="text" inputmode="numeric" id="pengeluaran-teknisi" class="save-field reset-target" placeholder="Rp. 0"></td>':''}
                         ${i===6?'<td colspan="4" class="bg-expense-lbl">TOTAL PENGELUARAN ADMIN</td><td colspan="6" class="bg-expense-inp"><input type="text" inputmode="numeric" id="pengeluaran-admin" class="save-field reset-target" placeholder="Rp. 0"></td>':''}
                         ${i===7?'<td colspan="4" class="bg-expense-lbl">TOTAL GAJI TEKNISI</td><td colspan="6" class="bg-expense-inp"><input type="text" inputmode="numeric" id="gaji-teknisi" class="save-field reset-target" placeholder="Rp. 0"></td>':''}
@@ -978,8 +965,8 @@
                 <td colspan="3" class="bg-titip-head" style="font-weight:bold;">TOTAL TITIPAN DAN BULANAN</td>
                 <td colspan="1" class="calculated bg-titip-sub" id="tot-titipan-3k">0</td>
                 <td colspan="2" class="calculated bg-titip-sub" id="tot-titipan-5k">0</td>
-                <td colspan="4" class="bg-bersih-lbl" style="font-size:14px; font-weight:bold;">TOTAL PENDAPATAN BERSIH</td>
-                <td colspan="6" class="calculated bg-bersih-val" id="tot-pendapatan-bersih" style="font-size:14px; font-weight:bold;">Rp. 0</td>
+                <td colspan="4" class="bg-bersih-lbl" style="font-weight:bold;">TOTAL PENDAPATAN BERSIH</td>
+                <td colspan="6" class="calculated bg-bersih-val" id="tot-pendapatan-bersih" style="font-weight:bold;">Rp. 0</td>
             </tr>
         </table>
     </div>
@@ -1041,8 +1028,6 @@
         var globalCloudKeys = {};
         var globalSnapshotReady = false;
 
-        // Listener global agar semua tanggal di cache lokal mengikuti Firebase.
-        // Perubahan/hapus dari PC langsung tercermin di HP dan sebaliknya.
         function pasangSinkronisasiSemuaRekapan() {
             if (globalRekapanRef && globalRekapanHandler) {
                 globalRekapanRef.off('value', globalRekapanHandler);
@@ -1067,8 +1052,6 @@
                         }
                     });
 
-                    // Jika seluruh node rekapan dihapus dari perangkat lain,
-                    // kosongkan form aktif dan cache tanggal yang telah dihapus.
                     if (Object.keys(globalCloudKeys).length > 0 && Object.keys(nextKeys).length === 0) {
                         lastSavedTimestampByKey = {};
                         if (!isUserTyping) {
@@ -1096,7 +1079,6 @@
                 setSyncBadge('error', '⚠️ Firebase bermasalah');
             });
         }
-
 
         function setSyncBadge(state, text) {
             var badge = document.getElementById('sync-status-badge');
@@ -1400,8 +1382,6 @@
                     return;
                 }
 
-                // Remote Firebase data is authoritative across PC and HP.
-                // Local data is uploaded only when no remote record exists (handled above).
                 var chosen = remoteData;
                 lastSavedTimestampByKey[storageKey] = Number(chosen.savedAt) || Date.now();
                 try { localStorage.setItem(storageKey, JSON.stringify(chosen)); } catch (e) {}
@@ -1464,15 +1444,7 @@
                 var fields = document.querySelectorAll('.save-field');
                 var defaultTglStr = formatTanggalLengkap(tanggalAktif, bulanAktif, tahunAktif);
 
-                var localData = null;
-                try {
-                    var localRaw = localStorage.getItem(storageKey);
-                    if (localRaw) localData = JSON.parse(localRaw);
-                } catch (e) {}
-
                 if (remoteData && typeof remoteData === 'object') {
-                    // Firebase is the shared source of truth. A local cache timestamp must
-                    // never block a newer snapshot arriving from another device.
                     try { localStorage.setItem(storageKey, JSON.stringify(remoteData)); } catch (e) {}
                     lastSavedTimestampByKey[storageKey] = Number(remoteData.savedAt) || Date.now();
                     terapkanDataKeForm(remoteData, fields, defaultTglStr);
@@ -1525,7 +1497,6 @@
                     var remote = snapshot.val();
                     if (!initialPeriodCheckDone) {
                         initialPeriodCheckDone = true;
-                        // First device creates the shared period only if Firebase has none.
                         if (!remote || !remote.tgl || !remote.bln || !remote.thn) {
                             simpanPeriodeAktifBersama();
                         } else {
@@ -1577,94 +1548,6 @@
             setupRealtimeListener();
             await muatDataLocalDanRemote(tanggalAktif, bulanAktif, tahunAktif);
             simpanPeriodeAktifBersama();
-        }
-
-        async function copyAllSisaStokVoucher() {
-            var tanggalTujuan = new Date(Date.UTC(Number(tahunAktif), Number(bulanAktif) - 1, Number(tanggalAktif)));
-            tanggalTujuan.setUTCDate(tanggalTujuan.getUTCDate() - 1);
-            var tglSumber = tanggalTujuan.getUTCDate();
-            var blnSumber = pad2(tanggalTujuan.getUTCMonth() + 1);
-            var thnSumber = String(tanggalTujuan.getUTCFullYear());
-            var labelSumber = formatTanggalLengkap(tglSumber, blnSumber, thnSumber);
-            var labelTujuan = formatTanggalLengkap(tanggalAktif, bulanAktif, tahunAktif);
-
-            if (tanggalTujuan.getUTCFullYear() < 2020 || tanggalTujuan.getUTCFullYear() > 2040) {
-                alert('Tanggal sebelumnya berada di luar rentang data 2020–2040.');
-                return;
-            }
-            if (!confirm('Salin SEMUA SISA STOK VOUCHER dari tanggal ' + labelSumber + ' ke tanggal ' + labelTujuan + '?\n\nNilai STOK pada tanggal tujuan akan DIGANTI dengan sisa stok tanggal sebelumnya. Data tanggal sumber tidak akan diubah.')) return;
-
-            var sourceKey = getStorageKey(tglSumber, blnSumber, thnSumber);
-            var cleanSourceKey = sourceKey.replace(/\./g, '_');
-            var sourceData = null;
-            try {
-                var localSource = localStorage.getItem(sourceKey);
-                if (localSource) sourceData = JSON.parse(localSource);
-            } catch (e) { console.warn('Cache sumber tidak terbaca:', e); }
-
-            try {
-                var snap = await db.ref('rekapan_harian/' + cleanSourceKey).once('value');
-                var remoteSource = snap.val();
-                if (remoteSource && typeof remoteSource === 'object') {
-                    if (!sourceData || (Number(remoteSource.savedAt) || 0) >= (Number(sourceData.savedAt) || 0)) sourceData = remoteSource;
-                }
-            } catch (e) {
-                console.warn('Sumber Firebase tidak dapat dibaca; mencoba cache lokal:', e);
-            }
-            if (!sourceData || typeof sourceData !== 'object') {
-                alert('Data tanggal sebelumnya (' + labelSumber + ') belum ditemukan.');
-                return;
-            }
-
-            var fields = Array.from(document.querySelectorAll('.save-field'));
-            var sourceStock = { '3000': [], '5000': [] };
-            var tableIds = ['tbl-taluduyunu', 'tbl-hulawa', 'tbl-buntulia', 'tbl-balayo', 'tbl-paguat'];
-            tableIds.forEach(function(id) {
-                var table = document.getElementById(id);
-                if (!table) return;
-                table.querySelectorAll('tr.row-data').forEach(function(row) {
-                    var ketEl = row.querySelector('.ket');
-                    var ket = ketEl ? String(ketEl.value || '').trim() : '';
-                    if (ket !== '3000' && ket !== '5000') return;
-                    var stokEl = row.querySelector('.stok');
-                    if (!stokEl) return;
-                    var stokIndex = fields.indexOf(stokEl);
-                    var stokAwal = parseJumlah(sourceData['f_' + stokIndex] || '');
-                    var terjual = 0;
-                    row.querySelectorAll('.ord').forEach(function(ordEl) {
-                        var ordIndex = fields.indexOf(ordEl);
-                        terjual += parseJumlah(sourceData['f_' + ordIndex] || '');
-                    });
-                    sourceStock[ket].push(Math.max(0, stokAwal - terjual));
-                });
-            });
-
-            var jumlahDisalin = 0;
-            var cursor = { '3000': 0, '5000': 0 };
-            tableIds.forEach(function(id) {
-                var table = document.getElementById(id);
-                if (!table) return;
-                table.querySelectorAll('tr.row-data').forEach(function(row) {
-                    var ketEl = row.querySelector('.ket');
-                    var ket = ketEl ? String(ketEl.value || '').trim() : '';
-                    if (ket !== '3000' && ket !== '5000') return;
-                    var stokEl = row.querySelector('.stok');
-                    if (!stokEl) return;
-                    var idx = cursor[ket]++;
-                    if (idx >= sourceStock[ket].length) return;
-                    stokEl.value = sourceStock[ket][idx] === 0 ? '' : String(sourceStock[ket][idx]);
-                    jumlahDisalin++;
-                });
-            });
-
-            hitungUlang();
-            try {
-                await autoSaveData(true);
-                alert('✅ Berhasil menyalin sisa stok dari ' + labelSumber + ' ke ' + labelTujuan + '.\nJumlah kolom stok diperbarui: ' + jumlahDisalin + '.');
-            } catch (e) {
-                console.error('Gagal menyimpan hasil copy stok:', e);
-                alert('Sisa stok sudah diterapkan di layar dan tersimpan di perangkat, tetapi sinkronisasi Firebase gagal. Periksa koneksi lalu tekan SIMPAN DATA.');
-            }
         }
 
         function simpanDataManual() {
@@ -1820,15 +1703,7 @@
                     requests.push(db.ref('rekapan_harian/' + firebaseKey).once('value').then(function(snapshot) {
                         var value = snapshot.val();
                         if (!value || typeof value !== 'object') return;
-                        var localValue = null;
-                        try {
-                            var localRaw = localStorage.getItem(localKey);
-                            if (localRaw) localValue = JSON.parse(localRaw);
-                        } catch(e) {}
-                        var localTime = Number(localValue && localValue.savedAt) || 0;
-                        var remoteTime = Number(value.savedAt) || 0;
-                        var chosen = value; // Firebase adalah sumber data bersama; cache lokal tidak menimpa data cloud.
-                        try { localStorage.setItem(localKey, JSON.stringify(chosen)); } catch(e) {}
+                        try { localStorage.setItem(localKey, JSON.stringify(value)); } catch(e) {}
                     }).catch(function(err) { console.warn('Rekap cloud tidak terbaca:', err); }));
                 })(key, key.replace(/\./g, '_'));
             }
@@ -1842,11 +1717,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            // Rekap bulanan harus selalu tertutup saat file pertama kali dibuka.
             var modalRekapAwal = document.getElementById('modal-rekap');
             if (modalRekapAwal) modalRekapAwal.style.display = 'none';
 
-            // Saat link dibuka, tampilkan halaman utama dari bagian paling atas.
             if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
             window.scrollTo(0, 0);
             try {
@@ -2051,7 +1924,6 @@
             var tombol = document.querySelector('.btn-reset-all');
             if (tombol) { tombol.disabled = true; tombol.textContent = '⏳ SEDANG RESET...'; }
             try {
-                // Tunggu semua penyimpanan tertunda agar tidak menimpa hasil reset.
                 if (autoSaveDebounceTimer) {
                     clearTimeout(autoSaveDebounceTimer);
                     autoSaveDebounceTimer = null;
@@ -2081,16 +1953,13 @@
                     if (y >= 2020 && y <= 2040 && m >= 1 && m <= 12 && d >= 1 && d <= 31) localKeys.push(key);
                 }
 
-                var totalCount = Math.max(cloudCount, localKeys.length);
                 if (!confirm('Konfirmasi terakhir: kosongkan seluruh rekapan periode 2020-2040?\n\nData Firebase yang akan dihapus: ' + cloudCount + '\nCache lokal perangkat ini: ' + localKeys.length + '\n\nSemua tanggal 01-31 pada Januari-Desember tahun 2020-2040 akan dikosongkan.')) return;
 
                 isRemoteUpdating = true;
-                // Multi-location update menghapus seluruh tanggal dalam rentang yang diminta sekaligus.
                 if (Object.keys(updates).length) await db.ref('rekapan_harian').update(updates);
                 localKeys.forEach(function(key) { localStorage.removeItem(key); });
                 lastSavedTimestampByKey = {};
 
-                // Penanda realtime agar perangkat lain yang sedang online segera membersihkan cache.
                 await db.ref('pengaturan/reset_semua').set({
                     updatedAt: Date.now(),
                     fromYear: 2020,
@@ -2115,8 +1984,6 @@
                 if (tombol) { tombol.disabled = false; tombol.textContent = '⚠️ RESET SEMUA TANGGAL'; }
             }
         }
-
-
     </script>
 </body>
 </html>
