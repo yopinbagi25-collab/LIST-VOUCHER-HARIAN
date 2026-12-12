@@ -260,13 +260,14 @@
             cursor: pointer;
             line-height: 1.2;
             transition: opacity 0.2s;
+            white-space: nowrap;
         }
         .modal-close:hover { opacity: 0.88; }
         .rekap-summary-cards {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 12px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             background: #050b14;
             border: 1px solid #1e293b;
             border-radius: 14px;
@@ -322,6 +323,88 @@
             letter-spacing: 0.2px;
             white-space: nowrap;
         }
+
+        /* --- PANEL INPUT AKHIR BULAN (PEMBAYARAN ISP & IZIN USAHA) --- */
+        .akhir-bulan-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #0a1120;
+            border: 1.5px solid #0284c7;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+        }
+        .akhir-bulan-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .akhir-bulan-inputs {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .akhir-bulan-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #131b2c;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+        .akhir-bulan-field label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
+        .akhir-bulan-field input {
+            width: 145px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 6px 10px;
+            color: #38bdf8;
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+        .akhir-bulan-field input:focus {
+            border-color: #38bdf8;
+            background: #1e293b;
+        }
+        .akhir-bulan-field.izin input {
+            color: #a5b4fc;
+        }
+        .btn-simpan-bulanan {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+        .btn-simpan-bulanan:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
         @media (max-width: 1200px) {
             .rekap-summary-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
@@ -330,7 +413,7 @@
         }
         .rekap-table-wrap {
             width: 100%;
-            overflow-x: hidden;
+            overflow-x: auto;
             overflow-y: hidden;
             border-radius: 10px;
             border: 1px solid #28354f;
@@ -339,7 +422,7 @@
         }
         .rekap-table {
             width: 100%;
-            min-width: 0;
+            min-width: 1420px;
             table-layout: fixed;
             border-collapse: collapse;
             font-size: 12px;
@@ -380,6 +463,8 @@
         .rekap-table th.th-tek { background: #9f1239; }
         .rekap-table th.th-adm { background: #86198f; }
         .rekap-table th.th-gaji { background: #9a3412; }
+        .rekap-table th.th-isp { background: #0284c7; }
+        .rekap-table th.th-izin { background: #4f46e5; }
         .rekap-table th.th-diskon { background: #0f766e; }
         .rekap-table th.th-tot-peng { background: #334155; }
         .rekap-table th.th-bersih { background: #065f46; }
@@ -417,9 +502,33 @@
         .rekap-pill.pill-tek { color: #fb7185; }
         .rekap-pill.pill-adm { color: #e879f9; }
         .rekap-pill.pill-gaji { color: #fb923c; }
+        .rekap-pill.pill-isp { color: #38bdf8; }
+        .rekap-pill.pill-izin { color: #a5b4fc; }
         .rekap-pill.pill-diskon { color: #2dd4bf; }
         .rekap-pill.pill-totpeng { color: #cbd5e1; }
         .rekap-pill.pill-bersih { color: #34d399; }
+
+        .rekap-input-cell {
+            width: 100%;
+            background: #0f172a;
+            border: 1.5px solid #38bdf8;
+            border-radius: 6px;
+            padding: 6px 3px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #38bdf8;
+            text-align: center;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+        .rekap-input-cell.izin {
+            border-color: #818cf8;
+            color: #a5b4fc;
+        }
+        .rekap-input-cell:focus {
+            background: #1e293b;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+        }
 
         .btn-buka-rekap {
             display: inline-flex;
@@ -650,6 +759,21 @@
             .modal-header { flex-direction: column; gap: 10px; padding-bottom: 10px; margin-bottom: 12px; }
             .modal-header h3 { font-size: 15px !important; line-height: 1.35; }
             .modal-close { width: 100%; min-height: 40px; font-size: 14px; }
+            .akhir-bulan-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px;
+            }
+            .akhir-bulan-inputs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .akhir-bulan-field {
+                justify-content: space-between;
+            }
+            .akhir-bulan-field input {
+                width: 150px;
+            }
             .rekap-summary-cards {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 8px;
@@ -692,7 +816,7 @@
                 -webkit-overflow-scrolling: touch; touch-action: auto;
                 overscroll-behavior-x: contain; border: 1px solid #475569;
             }
-            .rekap-table { width: 1280px !important; min-width: 1280px !important; table-layout: fixed; font-size: 12px; }
+            .rekap-table { width: 1480px !important; min-width: 1480px !important; table-layout: fixed; font-size: 12px; }
             .rekap-table th { font-size: 12px !important; line-height: 1.25; height: 78px; padding: 7px 4px !important; white-space: normal; }
             .rekap-table td { font-size: 12px !important; padding: 6px 5px !important; white-space: nowrap; }
             .rekap-table th:first-child, .rekap-table td:first-child { width: 95px; }
@@ -793,21 +917,42 @@
                     <strong id="rek-bersih" style="color:#22c55e;">Rp. 0</strong>
                 </div>
             </div>
+
+            <!-- INPUT PENGELUARAN AKHIR BULAN (PEMBAYARAN ISP & IZIN USAHA) -->
+            <div class="akhir-bulan-bar">
+                <div class="akhir-bulan-title">
+                    <span>🏢 PENGELUARAN AKHIR BULAN (<span id="akhir-bulan-periode-text"></span>)</span>
+                </div>
+                <div class="akhir-bulan-inputs">
+                    <div class="akhir-bulan-field">
+                        <label for="input-bulanan-isp">🌐 Pembayaran ISP:</label>
+                        <input type="text" inputmode="numeric" id="input-bulanan-isp" placeholder="Rp. 0">
+                    </div>
+                    <div class="akhir-bulan-field izin">
+                        <label for="input-bulanan-izin">📜 Pembayaran Izin Usaha:</label>
+                        <input type="text" inputmode="numeric" id="input-bulanan-izin" placeholder="Rp. 0">
+                    </div>
+                    <button type="button" class="btn-simpan-bulanan" onclick="simpanPengeluaranBulanan(true)">💾 SIMPAN AKHIR BULAN</button>
+                </div>
+            </div>
+
             <div class="rekap-table-wrap">
             <table class="rekap-table">
                 <colgroup>
-                    <col style="width:8.3%;">
-                    <col style="width:7.5%;">
-                    <col style="width:7.5%;">
-                    <col style="width:8.5%;">
-                    <col style="width:8.8%;">
-                    <col style="width:8.5%;">
-                    <col style="width:8.5%;">
-                    <col style="width:8%;">
-                    <col style="width:8.5%;">
-                    <col style="width:8.8%;">
-                    <col style="width:8.8%;">
-                    <col style="width:8.3%;">
+                    <col style="width:7.2%;">
+                    <col style="width:6.2%;">
+                    <col style="width:6.2%;">
+                    <col style="width:7.2%;">
+                    <col style="width:7.6%;">
+                    <col style="width:7.2%;">
+                    <col style="width:7.2%;">
+                    <col style="width:7.0%;">
+                    <col style="width:7.4%;">
+                    <col style="width:7.4%;">
+                    <col style="width:7.2%;">
+                    <col style="width:7.6%;">
+                    <col style="width:7.6%;">
+                    <col style="width:7.0%;">
                 </colgroup>
                 <thead>
                     <tr>
@@ -819,6 +964,8 @@
                         <th class="th-tek">Pengeluaran<br>Teknisi</th>
                         <th class="th-adm">Pengeluaran<br>Admin</th>
                         <th class="th-gaji">Gaji<br>Teknisi</th>
+                        <th class="th-isp">Pembayaran<br>ISP</th>
+                        <th class="th-izin">Pembayaran<br>Izin Usaha</th>
                         <th class="th-diskon">Diskon<br>Reseller</th>
                         <th class="th-tot-peng">Total<br>Pengeluaran</th>
                         <th class="th-bersih">Pendapatan<br>Bersih</th>
@@ -1018,6 +1165,7 @@
         var isUserTyping = false;
         var typingIdleTimer = null;
         var autoSaveDebounceTimer = null;
+        var bulananSaveDebounceTimer = null;
 
         var activeDataRef = null;
         var activeDataHandler = null;
@@ -1030,6 +1178,109 @@
         var globalRekapanHandler = null;
         var globalCloudKeys = {};
         var globalSnapshotReady = false;
+
+        var globalBulananRef = null;
+        var globalBulananHandler = null;
+
+        function getMonthlyStorageKey(bln, thn) {
+            return 'nsnet_pengeluaran_bulanan_' + thn + '_' + String(bln).padStart(2, '0');
+        }
+
+        function ambilPengeluaranBulananLokal(bln, thn) {
+            try {
+                var raw = localStorage.getItem(getMonthlyStorageKey(bln, thn));
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    return {
+                        pembayaranIsp: parseNominalRupiah(parsed.pembayaranIsp || 0),
+                        pembayaranIzinUsaha: parseNominalRupiah(parsed.pembayaranIzinUsaha || 0)
+                    };
+                }
+            } catch (e) {}
+            return { pembayaranIsp: 0, pembayaranIzinUsaha: 0 };
+        }
+
+        function pasangSinkronisasiPengeluaranBulanan() {
+            if (globalBulananRef && globalBulananHandler) {
+                globalBulananRef.off('value', globalBulananHandler);
+            }
+            globalBulananRef = db.ref('pengeluaran_bulanan');
+            globalBulananHandler = function(snapshot) {
+                var cloud = snapshot.val() || {};
+                Object.keys(cloud).forEach(function(key) {
+                    var val = cloud[key];
+                    if (val && typeof val === 'object') {
+                        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+                    }
+                });
+                var modal = document.getElementById('modal-rekap');
+                if (modal && modal.style.display === 'flex' && typeof renderRekapBulanan === 'function') {
+                    var activeElem = document.activeElement;
+                    if (!activeElem || (activeElem.id !== 'input-bulanan-isp' && activeElem.id !== 'input-bulanan-izin')) {
+                        sinkronkanInputAkhirBulanKeUI();
+                        renderRekapBulanan();
+                    }
+                }
+            };
+            globalBulananRef.on('value', globalBulananHandler, function(err) {
+                console.warn('Sinkronisasi pengeluaran bulanan gagal:', err);
+            });
+        }
+
+        function sinkronkanInputAkhirBulanKeUI() {
+            var dataBulan = ambilPengeluaranBulananLokal(bulanAktif, tahunAktif);
+            var inpIsp = document.getElementById('input-bulanan-isp');
+            var inpIzin = document.getElementById('input-bulanan-izin');
+            if (inpIsp && document.activeElement !== inpIsp) {
+                inpIsp.value = dataBulan.pembayaranIsp > 0 ? formatRupiah(dataBulan.pembayaranIsp) : '';
+            }
+            if (inpIzin && document.activeElement !== inpIzin) {
+                inpIzin.value = dataBulan.pembayaranIzinUsaha > 0 ? formatRupiah(dataBulan.pembayaranIzinUsaha) : '';
+            }
+        }
+
+        function simpanPengeluaranBulanan(showNotif) {
+            var inpIsp = document.getElementById('input-bulanan-isp');
+            var inpIzin = document.getElementById('input-bulanan-izin');
+            var valIsp = inpIsp ? parseNominalRupiah(inpIsp.value) : 0;
+            var valIzin = inpIzin ? parseNominalRupiah(inpIzin.value) : 0;
+
+            var key = getMonthlyStorageKey(bulanAktif, tahunAktif);
+            var payload = {
+                pembayaranIsp: valIsp,
+                pembayaranIzinUsaha: valIzin,
+                bulan: bulanAktif,
+                tahun: tahunAktif,
+                updatedAt: Date.now()
+            };
+
+            try {
+                localStorage.setItem(key, JSON.stringify(payload));
+            } catch (e) {}
+
+            if (showNotif) {
+                if (inpIsp) inpIsp.value = valIsp > 0 ? formatRupiah(valIsp) : '';
+                if (inpIzin) inpIzin.value = valIzin > 0 ? formatRupiah(valIzin) : '';
+            }
+
+            renderRekapBulanan();
+            setSyncBadge('saving', '⏳ Menyimpan akhir bulan...');
+
+            return db.ref('pengeluaran_bulanan/' + key).set(payload).then(function() {
+                setSyncBadge('', '☁️ Tersimpan');
+                if (showNotif) {
+                    var selBulan = document.getElementById('select-bulan');
+                    var namaBulan = selBulan.options[selBulan.selectedIndex].text;
+                    alert('✅ Pengeluaran akhir bulan ' + namaBulan + ' ' + tahunAktif + ' berhasil disimpan:\n• Pembayaran ISP: ' + formatRupiah(valIsp) + '\n• Pembayaran Izin Usaha: ' + formatRupiah(valIzin));
+                }
+            }).catch(function(err) {
+                console.warn('Gagal simpan pengeluaran bulanan ke Firebase:', err);
+                setSyncBadge('error', '⚠️ Offline (Lokal Aman)');
+                if (showNotif) {
+                    alert('⚠️ Tersimpan di perangkat (lokal), namun gagal terkirim ke Firebase karena koneksi.');
+                }
+            });
+        }
 
         function pasangSinkronisasiSemuaRekapan() {
             if (globalRekapanRef && globalRekapanHandler) {
@@ -1430,7 +1681,6 @@
             var storageKey = getStorageKey(tanggalAktif, bulanAktif, tahunAktif);
             var cleanKey = storageKey.replace(/\./g, '_');
             activeDataRef = db.ref('rekapan_harian/' + cleanKey);
-            var pendingDataTimer = null;
 
             activeDataHandler = function(snapshot) {
                 if (isRemoteUpdating) return;
@@ -1560,12 +1810,19 @@
         function renderRekapBulanan() {
             var selBulan = document.getElementById('select-bulan');
             var namaBulan = selBulan.options[selBulan.selectedIndex].text;
-            document.getElementById('rekap-periode-label').innerText = namaBulan + ' ' + tahunAktif;
+            var periodeTeks = namaBulan + ' ' + tahunAktif;
+            document.getElementById('rekap-periode-label').innerText = periodeTeks;
+            var lblAkhirBulan = document.getElementById('akhir-bulan-periode-text');
+            if (lblAkhirBulan) lblAkhirBulan.innerText = periodeTeks;
 
-            var tot3k = 0, tot5k = 0, totDiskon = 0, totKotor = 0, totBersih = 0;
+            var dataBulan = ambilPengeluaranBulananLokal(bulanAktif, tahunAktif);
+            var biayaIspBulanan = dataBulan.pembayaranIsp;
+            var biayaIzinBulanan = dataBulan.pembayaranIzinUsaha;
+
+            var tot3k = 0, tot5k = 0, totDiskon = 0, totKotor = 0, totBersihHarian = 0;
             var tbody = document.getElementById('rekap-table-body');
             tbody.innerHTML = '';
-            var sumBulanan = 0, sumPengeluaran = 0, sumPTeknisi = 0, sumPAdmin = 0, sumGajiTeknisi = 0;
+            var sumBulanan = 0, sumPengeluaranHarian = 0, sumPTeknisi = 0, sumPAdmin = 0, sumGajiTeknisi = 0;
             var saveFieldsForIndex = Array.from(document.querySelectorAll('.save-field'));
             var idxPTeknisi = saveFieldsForIndex.findIndex(function(el){ return el.id === 'pengeluaran-teknisi'; });
             var idxPAdmin = saveFieldsForIndex.findIndex(function(el){ return el.id === 'pengeluaran-admin'; });
@@ -1618,8 +1875,8 @@
                 sumPAdmin += pAdm;
                 sumGajiTeknisi += gTek;
                 totDiskon += diskonHari;
-                sumPengeluaran += totalHariPengeluaran;
-                totBersih += bersihHari;
+                sumPengeluaranHarian += totalHariPengeluaran;
+                totBersihHarian += bersihHari;
 
                 var tr = document.createElement('tr');
                 tr.style.opacity = terisi ? '1' : '0.68';
@@ -1632,12 +1889,17 @@
                     '<td><span class="rekap-pill pill-tek">' + formatRupiah(pTek) + '</span></td>' +
                     '<td><span class="rekap-pill pill-adm">' + formatRupiah(pAdm) + '</span></td>' +
                     '<td><span class="rekap-pill pill-gaji">' + formatRupiah(gTek) + '</span></td>' +
+                    '<td><span class="rekap-pill pill-isp">Rp. 0</span></td>' +
+                    '<td><span class="rekap-pill pill-izin">Rp. 0</span></td>' +
                     '<td><span class="rekap-pill pill-diskon">' + formatRupiah(diskonHari) + '</span></td>' +
                     '<td><span class="rekap-pill pill-totpeng">' + formatRupiah(totalHariPengeluaran) + '</span></td>' +
                     '<td><span class="rekap-pill pill-bersih">' + formatRupiah(bersihHari) + '</span></td>' +
                     '<td><button type="button" class="btn-buka-rekap" onclick="tutupRekapBulanan(); pindahTanggal(' + d + ');">🔒 Buka</button></td>';
                 tbody.appendChild(tr);
             }
+
+            var grandTotalPengeluaran = sumPengeluaranHarian + biayaIspBulanan + biayaIzinBulanan;
+            var grandTotalBersih = totKotor - grandTotalPengeluaran;
 
             var trTot = document.createElement('tr');
             trTot.style.background = '#0f172a';
@@ -1651,9 +1913,11 @@
                 '<td><span class="rekap-pill pill-tek">' + formatRupiah(sumPTeknisi) + '</span></td>' +
                 '<td><span class="rekap-pill pill-adm">' + formatRupiah(sumPAdmin) + '</span></td>' +
                 '<td><span class="rekap-pill pill-gaji">' + formatRupiah(sumGajiTeknisi) + '</span></td>' +
+                '<td><span class="rekap-pill pill-isp">' + formatRupiah(biayaIspBulanan) + '</span></td>' +
+                '<td><span class="rekap-pill pill-izin">' + formatRupiah(biayaIzinBulanan) + '</span></td>' +
                 '<td><span class="rekap-pill pill-diskon">' + formatRupiah(totDiskon) + '</span></td>' +
-                '<td><span class="rekap-pill pill-totpeng">' + formatRupiah(sumPengeluaran) + '</span></td>' +
-                '<td><span class="rekap-pill pill-bersih">' + formatRupiah(totBersih) + '</span></td>' +
+                '<td><span class="rekap-pill pill-totpeng">' + formatRupiah(grandTotalPengeluaran) + '</span></td>' +
+                '<td><span class="rekap-pill pill-bersih">' + formatRupiah(grandTotalBersih) + '</span></td>' +
                 '<td><span class="rekap-pill pill-totpeng">-</span></td>';
             tbody.appendChild(trTot);
 
@@ -1661,7 +1925,7 @@
             document.getElementById('rek-v5k').innerText = tot5k.toLocaleString('id-ID') + ' PCS';
             document.getElementById('rek-diskon').innerText = formatRupiah(totDiskon);
             document.getElementById('rek-kotor').innerText = formatRupiah(totKotor);
-            document.getElementById('rek-bersih').innerText = formatRupiah(totBersih);
+            document.getElementById('rek-bersih').innerText = formatRupiah(grandTotalBersih);
 
             document.getElementById('modal-rekap').style.display = 'flex';
         }
@@ -1703,8 +1967,20 @@
                     }).catch(function(err) { console.warn('Rekap cloud tidak terbaca:', err); }));
                 })(key, key.replace(/\./g, '_'));
             }
+
+            var monthlyKey = getMonthlyStorageKey(month, year);
+            requests.push(db.ref('pengeluaran_bulanan/' + monthlyKey).once('value').then(function(snapshot) {
+                var val = snapshot.val();
+                if (val && typeof val === 'object') {
+                    try { localStorage.setItem(monthlyKey, JSON.stringify(val)); } catch (e) {}
+                }
+            }).catch(function(err) { console.warn('Pengeluaran bulanan cloud tidak terbaca:', err); }));
+
             Promise.all(requests).then(function() {
-                if (month === bulanAktif && year === tahunAktif) renderRekapBulanan();
+                if (month === bulanAktif && year === tahunAktif) {
+                    sinkronkanInputAkhirBulanKeUI();
+                    renderRekapBulanan();
+                }
             });
         }
 
@@ -1745,13 +2021,14 @@
 
             perbaruiTampilanNavigasi();
             pasangSinkronisasiSemuaRekapan();
+            pasangSinkronisasiPengeluaranBulanan();
             setupRealtimeListener();
             muatDataLocalDanRemote(tanggalAktif, bulanAktif, tahunAktif).catch(function(err) {
                 console.warn('Gagal memuat data tanggal aktif:', err);
             });
             pasangSinkronisasiPeriode();
 
-            var allInputs = document.querySelectorAll('input');
+            var allInputs = document.querySelectorAll('.excel-container input');
             allInputs.forEach(function(input) {
                 input.addEventListener('wheel', function(e) {
                     if (document.activeElement === input) {
@@ -1793,6 +2070,32 @@
                 }
             });
 
+            // Listener khusus untuk input akhir bulan (Pembayaran ISP & Pembayaran Izin Usaha)
+            ['input-bulanan-isp', 'input-bulanan-izin'].forEach(function(id) {
+                var field = document.getElementById(id);
+                if (field) {
+                    field.addEventListener('focus', function() {
+                        var num = parseNominalRupiah(field.value);
+                        field.value = num > 0 ? String(num) : '';
+                    });
+                    field.addEventListener('input', function() {
+                        if (bulananSaveDebounceTimer) clearTimeout(bulananSaveDebounceTimer);
+                        bulananSaveDebounceTimer = setTimeout(function() {
+                            simpanPengeluaranBulanan(false);
+                        }, 300);
+                    });
+                    field.addEventListener('blur', function() {
+                        if (bulananSaveDebounceTimer) {
+                            clearTimeout(bulananSaveDebounceTimer);
+                            bulananSaveDebounceTimer = null;
+                        }
+                        var num = parseNominalRupiah(field.value);
+                        field.value = num > 0 ? formatRupiah(num) : '';
+                        simpanPengeluaranBulanan(false);
+                    });
+                }
+            });
+
             window.addEventListener('beforeunload', function() {
                 simpanKeLocalLangsung();
             });
@@ -1826,17 +2129,26 @@
                     var localKey = firebaseKey.replace(/_tgl_(\d{2})$/, '_tgl_$1');
                     allData[localKey] = cloud[firebaseKey];
                 });
+
+                var snapBulanan = await db.ref('pengeluaran_bulanan').once('value');
+                var cloudBulanan = snapBulanan.val() || {};
+                Object.keys(cloudBulanan).forEach(function(bKey) {
+                    allData[bKey] = cloudBulanan[bKey];
+                });
+
                 try {
                     for (var i = 0; i < localStorage.length; i++) {
                         var k = localStorage.key(i);
-                        if (k && k.indexOf('nsnet_rekapan_v46_') === 0 && !allData[k]) allData[k] = JSON.parse(localStorage.getItem(k));
+                        if (k && (k.indexOf('nsnet_rekapan_v46_') === 0 || k.indexOf('nsnet_pengeluaran_bulanan_') === 0) && !allData[k]) {
+                            allData[k] = JSON.parse(localStorage.getItem(k));
+                        }
                     }
                 } catch(e) {}
                 var blob = new Blob([JSON.stringify(allData, null, 2)], {type: 'application/json'});
                 var url = URL.createObjectURL(blob), a = document.createElement('a');
                 a.href = url; a.download = 'backup_nsnet_all_tanggal_' + tahunAktif + '_' + bulanAktif + '.json';
                 document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-                alert('Backup JSON selesai. Data yang tersimpan di Firebase dan cache lokal telah dimasukkan.');
+                alert('Backup JSON selesai. Data harian & pengeluaran akhir bulan yang tersimpan di Firebase dan cache lokal telah dimasukkan.');
             } catch (err) {
                 console.error(err); alert('Backup cloud gagal. Periksa koneksi Firebase, lalu coba lagi.');
             }
@@ -1857,6 +2169,7 @@
                             throw new Error('Format backup tidak valid');
                         }
                         var validKey = /^nsnet_rekapan_v46_\d{4}_\d{2}_tgl_\d{2}$/;
+                        var validBulananKey = /^nsnet_pengeluaran_bulanan_\d{4}_\d{2}$/;
                         var writes = [];
                         Object.keys(data).forEach(function(key) {
                             var value = data[key];
@@ -1864,13 +2177,17 @@
                                 value.savedAt = Date.now();
                                 localStorage.setItem(key, JSON.stringify(value));
                                 writes.push(db.ref('rekapan_harian/' + key).set(value));
+                            } else if (validBulananKey.test(key) && value && typeof value === 'object' && !Array.isArray(value)) {
+                                value.updatedAt = Date.now();
+                                localStorage.setItem(key, JSON.stringify(value));
+                                writes.push(db.ref('pengeluaran_bulanan/' + key).set(value));
                             }
                         });
                         if (!writes.length) throw new Error('Tidak ada data NSNET yang valid di dalam backup.');
                         Promise.all(writes).then(function() {
                             return muatDataLocalDanRemote(tanggalAktif, bulanAktif, tahunAktif);
                         }).then(function() {
-                            alert('Restore berhasil. ' + writes.length + ' tanggal telah dikirim ke Firebase.');
+                            alert('Restore berhasil. ' + writes.length + ' entri data telah dikirim ke Firebase.');
                         }).catch(function(err) {
                             console.error('Restore Firebase gagal:', err);
                             alert('Restore belum selesai. Periksa koneksi dan izin Firebase.');
@@ -1952,19 +2269,33 @@
                     }
                 });
 
+                var snapBulanan = await db.ref('pengeluaran_bulanan').once('value');
+                var cloudBulanan = snapBulanan.val() || {};
+                var updatesBulanan = {};
+                Object.keys(cloudBulanan).forEach(function(bKey) {
+                    if (/^nsnet_pengeluaran_bulanan_\d{4}_\d{2}$/.test(bKey)) {
+                        updatesBulanan[bKey] = null;
+                    }
+                });
+
                 var localKeys = [];
                 for (var i = 0; i < localStorage.length; i++) {
                     var key = localStorage.key(i);
-                    var matchLocal = key && /^nsnet_rekapan_v46_(\d{4})_(\d{2})_tgl_(\d{2})$/.exec(key);
-                    if (!matchLocal) continue;
-                    var y = Number(matchLocal[1]), m = Number(matchLocal[2]), d = Number(matchLocal[3]);
-                    if (y >= 2020 && y <= 2040 && m >= 1 && m <= 12 && d >= 1 && d <= 31) localKeys.push(key);
+                    if (!key) continue;
+                    var matchLocal = /^nsnet_rekapan_v46_(\d{4})_(\d{2})_tgl_(\d{2})$/.exec(key);
+                    if (matchLocal) {
+                        var y = Number(matchLocal[1]), m = Number(matchLocal[2]), d = Number(matchLocal[3]);
+                        if (y >= 2020 && y <= 2040 && m >= 1 && m <= 12 && d >= 1 && d <= 31) localKeys.push(key);
+                    } else if (/^nsnet_pengeluaran_bulanan_\d{4}_\d{2}$/.test(key)) {
+                        localKeys.push(key);
+                    }
                 }
 
                 if (!confirm('Konfirmasi terakhir: kosongkan seluruh rekapan periode 2020-2040?\n\nData Firebase yang akan dihapus: ' + cloudCount + '\nCache lokal perangkat ini: ' + localKeys.length + '\n\nSemua tanggal 01-31 pada Januari-Desember tahun 2020-2040 akan dikosongkan.')) return;
 
                 isRemoteUpdating = true;
                 if (Object.keys(updates).length) await db.ref('rekapan_harian').update(updates);
+                if (Object.keys(updatesBulanan).length) await db.ref('pengeluaran_bulanan').update(updatesBulanan);
                 localKeys.forEach(function(key) { localStorage.removeItem(key); });
                 lastSavedTimestampByKey = {};
 
